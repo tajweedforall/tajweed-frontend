@@ -908,6 +908,27 @@ test('the sources named on the player and under the radio lead to their sites', 
   await expect(page.locator('tj-radio a[rel=noopener]').first()).toHaveAttribute('href', /^https:\/\/(www\.)?mp3quran\.net/);
 });
 
+test('the player of a phone is low, pauses and goes on from one button, and shows its source at all times', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/ar/kids');
+  await page.locator('tj-kids li button:enabled').first().click();
+  const bar = page.locator('tj-player-bar');
+  const pause = bar.getByRole('button', { name: 'إيقاف مؤقت' });
+  await expect(pause).toBeVisible();
+  expect(await bar.evaluate((e: HTMLElement) => e.offsetHeight)).toBeLessThanOrEqual(124);
+  await pause.press('Enter');
+  const resume = bar.getByRole('button', { name: 'متابعة' });
+  await expect(resume).toBeFocused();
+  await expect(bar.getByRole('link', { name: 'mp3quran.net', exact: true })).toBeVisible();
+  const all = bar.getByRole('button', { name: 'المصادر' });
+  if (await all.count()) {
+    await all.click();
+    await expect(bar.getByRole('link', { name: /mp3quran\.net API/ }).first()).toBeVisible();
+  }
+  await bar.getByRole('button', { name: 'إيقاف', exact: true }).click();
+  await expect(bar.locator('section')).toHaveCount(0);
+});
+
 test('the seven tracker days fit a phone and keep the same choices at desktop width', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/ar/tracker');

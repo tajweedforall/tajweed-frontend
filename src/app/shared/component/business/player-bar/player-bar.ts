@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { injectQuery } from '@tanstack/angular-query-experimental';
@@ -9,6 +9,7 @@ import { QuranService } from '@shared/service/integration/quran/quran.service';
 import { SettingsService } from '@shared/service/settings.service';
 import { localNumber, surahName } from '@shared/utils/quran-text';
 import { ButtonComponent } from '@shared/component/general/button/button';
+import { ChoiceComponent } from '@shared/component/general/choice/choice';
 import { IconButtonComponent } from '@shared/component/general/icon-button/icon-button';
 import { SeekBarComponent } from '@shared/component/business/seek-bar/seek-bar';
 
@@ -19,7 +20,7 @@ import { SeekBarComponent } from '@shared/component/business/seek-bar/seek-bar';
  */
 @Component({
   selector: 'tj-player-bar',
-  imports: [TranslatePipe, IconComponent, RouterLink, ButtonComponent, IconButtonComponent, SeekBarComponent],
+  imports: [TranslatePipe, IconComponent, RouterLink, ButtonComponent, ChoiceComponent, IconButtonComponent, SeekBarComponent],
   templateUrl: './player-bar.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -88,11 +89,22 @@ export class PlayerBarComponent {
       : `${r.reciterNameEn} · ${r.recitation.riwayah.nameEn}`;
   });
 
+  /** Whether it plays, or is about to: the button then pauses. */
+  protected readonly running = computed(() => ['playing', 'loading', 'reconnecting'].includes(this.player.status()));
+
+  /** Whether the whole list of sources is open on a phone, where their sites alone are named; a wider screen always shows it. */
+  protected readonly sourcesOpen = signal(false);
+
   /** The credits of the sources (mp3quran, EveryAyah). */
   protected readonly credits = computed(() => {
     const now = this.player.now();
     return now?.kind === 'recitation' ? now.recitation.credits : [];
   });
+
+  /** The sites of those sources, each once: what a phone has room to name at all times. */
+  protected readonly sites = computed(() =>
+    [...new Set(this.credits().map((c) => new URL(c.sourceUrl).hostname.replace(/^www\./, '')))].map((name) => ({ name, url: `https://${name}` })),
+  );
 
   /** Whether the recitation is listening only (not Hafs — AGENTS.md §6.7). */
   protected readonly listeningOnly = computed(() => {

@@ -351,7 +351,12 @@ const ICONS = ['globe', 'down', 'search', 'sun', 'moon', 'home', 'book', 'ear', 
   'radio', 'tafsir', 'kaaba', 'ex-cal', 'sheet', 'next', 'prev', 'mark', 'pin', 'qalam', 'dots', 'd3-hifz', 'ex-misbaha',
   'madd', 'hand', 'ex-dua', 'd3-names', 'd3-pnames', 'd3-all', 'lv-prophets', 'lv-companions', 'lv-caliphs', 'd3-scholars',
   'copy', 'share', 'print'];
-const icons = { ...tokens.icons };
+const icons = {
+  ...tokens.icons,
+  // The two controls of the player: the one drawing of them everyone knows.
+  play: "<svg viewBox='0 0 24 24' fill='currentColor'><path d='M8 5.2V18.8A1 1 0 0 0 9.5 19.7L20 12.9A1 1 0 0 0 20 11.1L9.5 4.3A1 1 0 0 0 8 5.2Z'/></svg>",
+  pause: "<svg viewBox='0 0 24 24' fill='currentColor'><rect x='6' y='4.5' width='4.2' height='15' rx='1.2'/><rect x='13.8' y='4.5' width='4.2' height='15' rx='1.2'/></svg>",
+};
 for (const name of ICONS) {
   let svg = readFileSync(join(docs, 'elements', 'design-3', 'icons', `${name}.svg`), 'utf8').trim();
   svg = svg.replace(/stroke='#[0-9A-Fa-f]{6}'/g, "stroke='currentColor'").replace(/ width='24' height='24'/, '');

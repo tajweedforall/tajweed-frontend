@@ -4,9 +4,9 @@
     [attr.aria-label]="'player.now' | translate"
   >
     @if (player.seekable()) {
-      <tj-seek-bar class="mx-auto max-w-5xl px-4 pt-1.5" [surahName]="surahTitle()" />
+      <tj-seek-bar class="mx-auto max-w-5xl px-4 pt-1 md:pt-1.5" [surahName]="surahTitle()" />
     }
-    <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2.5">
+    <div class="mx-auto flex max-w-5xl items-center gap-1 px-4 md:gap-3 md:py-2.5">
       @if (recited()) {
         <!-- Loaded only once something is recited: the button brings its tooltip with it. -->
         @defer {
@@ -15,7 +15,7 @@
       }
       <tj-icon [name]="now.kind === 'radio' ? 'radio' : 'ear'" class="size-6 text-dot" [class.max-md:hidden]="recited()" />
       <div class="min-w-0 flex-1">
-        <p class="truncate text-sm font-bold text-ink">
+        <p class="truncate text-sm leading-6 font-bold text-ink">
           @if (now.kind === 'recitation' && !listeningOnly()) {
             <a [routerLink]="['/', settings.preferences().lang, 'quran', now.surah]" [queryParams]="now.ayah ? { ayah: now.ayah } : {}">
               {{ title() }}
@@ -27,7 +27,7 @@
             <span class="ms-1 rounded-full bg-dotsoft px-2 text-xs font-semibold">{{ 'radio.live' | translate }}</span>
           }
         </p>
-        <p class="truncate text-xs text-muted">{{ subtitle() }}</p>
+        <p class="text-xs text-muted max-md:line-clamp-2 md:truncate">{{ subtitle() }}</p>
         @if (player.status() === 'reconnecting') {
           <p class="text-xs font-semibold text-dot" role="status">{{ 'player.reconnecting' | translate }}</p>
         } @else if (listeningOnly()) {
@@ -39,26 +39,35 @@
           {{ 'player.toAyah' | translate }}
         </tj-button>
       }
-      @if (player.status() === 'playing' || player.status() === 'loading' || player.status() === 'reconnecting') {
-        <tj-button (pressed)="player.pause()">
-          {{ 'player.pause' | translate }}
-        </tj-button>
-      } @else {
-        <tj-button variant="filled" (pressed)="player.resume()">
-          {{ 'player.resume' | translate }}
-        </tj-button>
-      }
+      <!-- One button for both, so that the keyboard stays on it; on a phone its word is only read aloud. -->
+      <tj-choice [framed]="false" look="design-chip max-md:!px-0 !border-primary !bg-primary !text-onprimary" (pressed)="running() ? player.pause() : player.resume()">
+        <tj-icon [name]="running() ? 'pause' : 'play'" /><span class="max-md:sr-only">{{ (running() ? 'player.pause' : 'player.resume') | translate }}</span>
+      </tj-choice>
       @if (canSkip()) {
         <tj-button class="max-sm:hidden" (pressed)="player.nextTrack()">
           {{ 'reader.next' | translate }}
         </tj-button>
       }
-      <tj-button (pressed)="player.stop()">
-        {{ 'player.stop' | translate }}
-      </tj-button>
+      @if (credits().length > 1) {
+        <tj-choice class="md:hidden" [framed]="false" look="grid size-11 place-items-center rounded-full text-primary" [label]="'nav.sources' | translate" [expanded]="sourcesOpen()" (pressed)="sourcesOpen.set(!sourcesOpen())">
+          <tj-icon name="volumes" />
+        </tj-choice>
+      }
+      <tj-choice [framed]="false" look="design-chip max-md:!border-0 max-md:!px-0" (pressed)="player.stop()">
+        <span class="md:hidden" aria-hidden="true">✕</span><span class="max-md:sr-only">{{ 'player.stop' | translate }}</span>
+      </tj-choice>
     </div>
     @if (credits().length) {
-      <p class="mx-auto max-w-5xl px-4 pb-1.5 text-[0.7rem] text-muted" dir="ltr">
+      <!-- A phone always names the sites the recitation comes from; the whole list takes the place of this line when it is asked for. -->
+      @if (!sourcesOpen()) {
+        <p class="truncate px-4 pb-1 text-[0.7rem] leading-4 text-muted md:hidden">
+          {{ (sites().length > 1 ? 'nav.sources' : 'reader.translationSource') | translate }}:
+          @for (site of sites(); track site.name; let last = $last) {
+            <a [href]="site.url" rel="noopener" class="underline" dir="ltr">{{ site.name }}</a>{{ last ? '' : ' · ' }}
+          }
+        </p>
+      }
+      <p class="mx-auto max-w-5xl px-4 pb-1.5 text-[0.7rem] text-muted" [class.max-md:hidden]="!sourcesOpen()" dir="ltr">
         @for (c of credits(); track c.name; let last = $last) {
           <a [href]="c.sourceUrl" rel="noopener" class="underline">{{ c.name }}</a>{{ last ? '' : ' · ' }}
         }
