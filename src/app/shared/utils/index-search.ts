@@ -42,14 +42,14 @@ export interface HitWord {
 }
 
 /**
- * The words of a found ayah, each with whether it matched (an empty list of matches tints the whole ayah).
+ * The words of a found ayah, each with whether it matched. When the backend names no word, none is tinted: an ayah tinted whole
+ * would say that all of it was searched for.
  *
  * @param hit the hit
  * @returns the words
  */
 export function hitWords(hit: DtoSearchHit): HitWord[] {
-  const all = hit.matchedWords.length === 0;
-  return hit.ayah.text.split(' ').map((text, i) => ({ text, matched: all || hit.matchedWords.includes(i) }));
+  return hit.ayah.text.split(' ').map((text, i) => ({ text, matched: hit.matchedWords.includes(i) }));
 }
 
 /**

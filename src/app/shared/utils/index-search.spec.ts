@@ -1,5 +1,5 @@
-import { DtoSurah } from '@shared/schema/response/quran';
-import { indexMatches, IndexWords } from './index-search';
+import { DtoSearchHit, DtoSurah } from '@shared/schema/response/quran';
+import { hitWords, indexMatches, IndexWords } from './index-search';
 
 /**
  * A surah with only what the search reads.
@@ -62,5 +62,14 @@ describe('indexMatches', () => {
       expect(indexMatches(typed, SURAHS, ARABIC)).toEqual({ surahs: [], page: null, juz: null, words: true });
     }
     expect(indexMatches('  ', SURAHS, ARABIC).words).toBe(false);
+  });
+});
+
+describe('hitWords', () => {
+  const hit = (matchedWords: number[]): DtoSearchHit => ({ ayah: { text: 'واحد اثنان ثلاثة' }, matchedWords }) as unknown as DtoSearchHit;
+
+  it('marks the words the backend names, and none when it names none', () => {
+    expect(hitWords(hit([1])).map((w) => w.matched)).toEqual([false, true, false]);
+    expect(hitWords(hit([])).some((w) => w.matched)).toBe(false);
   });
 });
