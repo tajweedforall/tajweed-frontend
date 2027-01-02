@@ -27,7 +27,8 @@
     "continue": "続きを読む",
     "resume": "再開",
     "hijriDate": "ヒジュラ暦の日付",
-    "localTime": "今いる場所の時刻"
+    "localTime": "今いる場所の時刻",
+    "start": "読み始める"
   },
   "nav": {
     "quran": "クルアーン",

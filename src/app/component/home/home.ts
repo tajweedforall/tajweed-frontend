@@ -86,8 +86,14 @@ export class HomeComponent {
   /** Browser time becomes available after hydration. */
   private readonly now = inject(MinuteClock).now;
 
+  /** Where the visitor stopped, or `null` for who never read here; known only in the browser. */
+  private readonly kept = computed(() => (this.now() ? this.reading.position() : null));
+
+  /** Whether there is a place to go on from: until then the home says «start», not «continue». */
+  protected readonly started = computed(() => this.kept() !== null);
+
   /** Start on page one until the visitor has saved a position. */
-  protected readonly position = computed(() => (this.now() && this.reading.position()) ?? { surah: 1, ayah: 1, page: 1 });
+  protected readonly position = computed(() => this.kept() ?? { surah: 1, ayah: 1, page: 1 });
 
   /** The Quran index, without downloading ayah text on the home. */
   private readonly quran = inject(QuranService);

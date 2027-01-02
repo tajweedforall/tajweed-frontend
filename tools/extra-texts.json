@@ -13126,5 +13126,29 @@
     "pt": "O navegador recusou-se a guardar isto no seu dispositivo; será perdido ao fechar a página.",
     "ps": "براوزر د دې خوندي کول ستاسو په وسیله کې ونه منل؛ د پاڼې په بندېدو به له منځه ولاړ شي.",
     "uz": "Brauzer buni qurilmangizda saqlashni rad etdi; sahifa yopilganda yo‘qoladi."
+  },
+  "home.start": {
+    "ar": "ابدأ القراءة",
+    "en": "Start reading",
+    "ru": "Начать чтение",
+    "es": "Empezar a leer",
+    "de": "Mit dem Lesen beginnen",
+    "it": "Inizia a leggere",
+    "fr": "Commencer la lecture",
+    "ur": "پڑھنا شروع کریں",
+    "hi": "पढ़ना शुरू करें",
+    "ko": "읽기 시작",
+    "id": "Mulai membaca",
+    "ja": "読み始める",
+    "zh": "开始阅读",
+    "tr": "Okumaya başla",
+    "bn": "পড়া শুরু করুন",
+    "fa": "آغاز خواندن",
+    "ms": "Mula membaca",
+    "sw": "Anza kusoma",
+    "ha": "Fara karatu",
+    "pt": "Começar a ler",
+    "ps": "لوستل پیل کړئ",
+    "uz": "Oʻqishni boshlash"
   }
 }

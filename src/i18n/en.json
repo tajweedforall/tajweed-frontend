@@ -27,7 +27,8 @@
     "continue": "Continue reading",
     "resume": "Resume",
     "hijriDate": "Hijri date",
-    "localTime": "The time where you are"
+    "localTime": "The time where you are",
+    "start": "Start reading"
   },
   "nav": {
     "quran": "Quran",

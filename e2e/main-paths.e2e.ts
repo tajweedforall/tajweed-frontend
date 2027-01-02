@@ -207,6 +207,14 @@ test('the Companions are found by a group and by a name, and the caliphs have th
   await expect(page).toHaveURL(/\/ar\/books\?list=/);
 });
 
+test('the home says «start reading» until there is a place to go on from', async ({ page }) => {
+  await page.goto('/ar');
+  await expect(page.locator('.opening .hint')).toHaveText('ابدأ القراءة');
+  await page.evaluate(() => localStorage.setItem('tajweed.position', JSON.stringify({ surah: 2, ayah: 1, page: 2 })));
+  await page.reload();
+  await expect(page.locator('.opening .hint')).toHaveText('تابع القراءة');
+});
+
 test('after Isha the home and the prayer page agree on the following Fajr', async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 24, 23, 30));
   await page.goto('/ar/prayer');

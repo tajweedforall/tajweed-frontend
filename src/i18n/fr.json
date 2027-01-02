@@ -27,7 +27,8 @@
     "continue": "Reprendre la lecture",
     "resume": "Reprendre",
     "hijriDate": "Date de l'Hégire",
-    "localTime": "L'heure là où vous êtes"
+    "localTime": "L'heure là où vous êtes",
+    "start": "Commencer la lecture"
   },
   "nav": {
     "quran": "Coran",

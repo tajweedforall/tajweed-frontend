@@ -2,7 +2,7 @@
 @let mark = bookmark();
 <section class="opening">
   <div class="details">
-    <span class="hint">{{ 'home.continue' | translate }}</span>
+    <span class="hint">{{ (started() ? 'home.continue' : 'home.start') | translate }}</span>
     <h1 class="font-heading">
       @if (mark.name) {
         {{ 'd6_surah' | translate: { name: mark.name } }}
@@ -21,7 +21,7 @@
     <div class="acts">
       <a class="btn" [routerLink]="p.page ? ['/', lang(), 'quran', 'page', p.page] : ['/', lang(), 'quran', p.surah]"
         [queryParams]="p.page ? {} : { ayah: p.ayah }">
-        {{ 'home.resume' | translate }} <tj-icon name="next" class="rtl:rotate-180" />
+        {{ (started() ? 'home.resume' : 'firstLaunch.start') | translate }} <tj-icon name="next" class="rtl:rotate-180" />
       </a>
       <a class="btn ghost" [routerLink]="['/', lang(), 'recitation']">
         <tj-icon name="ear" /> {{ 'listen' | translate }}
