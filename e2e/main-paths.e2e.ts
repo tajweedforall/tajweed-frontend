@@ -381,6 +381,12 @@ test('one Escape closes a window from any of its controls, its closing button to
   }
 });
 
+test('«Start» is in sight at once on the first launch of a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'ابدأ', exact: true })).toBeInViewport({ ratio: 1 });
+});
+
 test('a page of the mushaf drawn anew when its font comes late leaves the reader at the same ayah', async ({ page }) => {
   let send = (): void => undefined;
   const late = new Promise<void>((done) => (send = done));

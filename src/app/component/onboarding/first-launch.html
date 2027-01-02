@@ -1,4 +1,4 @@
-<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-3 px-4 py-5 sm:py-8">
+<main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-3 px-4 pt-5 sm:pt-8 [&_:is(a,button)]:scroll-mb-32">
   <header class="flex items-center gap-3">
     <tj-logo-mark class="size-16" />
     <div>
@@ -54,8 +54,11 @@
     }
   </section>
 
-  <tj-button variant="filled" [full]="true" (pressed)="start()">{{ 'firstLaunch.start' | translate }}</tj-button>
-  <p class="text-center text-xs text-muted">{{ 'firstLaunch.later' | translate }}</p>
+  <!-- Always in sight: the languages and the colours are above it, and who wants none of them starts at once. -->
+  <div class="sticky bottom-0 z-10 -mx-4 mt-auto border-t border-border bg-bg px-4 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))]">
+    <tj-button variant="filled" [full]="true" (pressed)="start()">{{ 'firstLaunch.start' | translate }}</tj-button>
+    <p class="mt-1.5 text-center text-xs text-muted">{{ 'firstLaunch.later' | translate }}</p>
+  </div>
 </main>
 
 @if (pickerOpen()) {
