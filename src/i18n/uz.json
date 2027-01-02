@@ -470,7 +470,12 @@
     "developer": "Ishlab chiquvchi",
     "apiVersion": "API versiyasi",
     "sources": "Kontent manbalari",
-    "unreachable": "Hozir serverga ulanib boʻlmayapti."
+    "unreachable": "Hozir serverga ulanib boʻlmayapti.",
+    "what": "Qurʼoni karim va uning ilmlari uchun ilova: mus'haf va tilovat, tafsir, hadislar, zikrlar, Paygʻambar ﷺ siyrati va arab tili lugʻatlari. Har bir matn nomi aytilgan manbadan, oʻz holicha olingan.",
+    "promise": "Hamma uchun bepul: reklama yoʻq, hisob yoʻq, kuzatuv yoʻq. Sozlamalaringiz va joylashuvingiz oʻz qurilmangizda qoladi.",
+    "app": "Ilova",
+    "code": "Ochiq kod",
+    "hadiths": "Hadislar, takrorlari bilan"
   },
   "notFound": {
     "title": "Bunday sahifa yoʻq."

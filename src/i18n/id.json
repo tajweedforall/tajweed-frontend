@@ -470,7 +470,12 @@
     "developer": "Pengembang",
     "apiVersion": "Versi API",
     "sources": "Sumber konten",
-    "unreachable": "Server tidak dapat dihubungi saat ini."
+    "unreachable": "Server tidak dapat dihubungi saat ini.",
+    "what": "Aplikasi untuk Al-Qur'an yang mulia dan ilmu-ilmunya: mushaf dan tilawahnya, tafsir, hadis, zikir, sirah Nabi ﷺ, dan kamus bahasa Arab. Setiap teks berasal dari sumber yang disebutkan, apa adanya.",
+    "promise": "Gratis untuk semua: tanpa iklan, tanpa akun, tanpa pelacakan. Pengaturan dan lokasi Anda tetap di perangkat Anda.",
+    "app": "Aplikasi",
+    "code": "Kode terbuka",
+    "hadiths": "Hadis, termasuk yang berulang"
   },
   "notFound": {
     "title": "Halaman ini tidak ada."

@@ -1,6 +1,20 @@
 <h1 class="design-title">{{ 'about.title' | translate }}</h1>
+<p class="text-lg text-ink">{{ 'about.what' | translate }}</p>
+<p class="mt-2 text-muted">{{ 'about.promise' | translate }}</p>
 
-<tj-load-error [requests]="[info, sources]" />
+<h2 class="design-section">{{ 'how.numbers' | translate }}</h2>
+<dl class="mt-3 grid grid-cols-2 content-start gap-3 sm:grid-cols-4" [class.min-h-100]="counting()" [class.sm:min-h-48]="counting()">
+  @for (c of counts(); track c.label) {
+    <div class="flex flex-col-reverse rounded-2xl border border-border bg-surface p-4 text-center">
+      <dt class="text-sm text-muted">{{ c.label | translate }}</dt>
+      <dd class="font-heading text-3xl font-bold text-ink">{{ c.shown }}</dd>
+    </div>
+  }
+</dl>
+
+<h2 class="design-section">{{ 'about.app' | translate }}</h2>
+
+<tj-load-error [requests]="requests" />
 
 @if (info.data(); as app) {
   <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3">
@@ -10,10 +24,19 @@
     <dd>
       <a [href]="app.author.link" class="underline" rel="noopener">{{ app.author.name }}</a>
     </dd>
+    <dt class="text-muted">{{ 'about.code' | translate }}</dt>
+    <dd><a [href]="code" class="underline" rel="noopener" target="_blank"><bdi dir="ltr">GitHub</bdi></a></dd>
     <dt class="text-muted">{{ 'about.apiVersion' | translate }}</dt>
     <dd><bdi dir="ltr">{{ app.apiVersion | localDigits: settings.preferences().lang }}</bdi></dd>
   </dl>
 }
+
+<p class="mt-6 flex flex-wrap gap-2">
+  <a routerLink="../guide" class="design-chip">{{ 'feature.f53' | translate }}</a>
+  <a routerLink="../how" class="design-chip">{{ 'how.title' | translate }}</a>
+  <a routerLink="../privacy" class="design-chip">{{ 'nav.privacy' | translate }}</a>
+  <a [href]="report" rel="noopener" target="_blank" class="design-chip">{{ 'common.report' | translate }}</a>
+</p>
 
 @if (sources.data(); as content) {
   <h2 class="design-section">{{ 'about.sources' | translate }} <span class="font-sans text-sm font-normal text-muted" dir="ltr">({{ content.version }})</span></h2>
@@ -26,9 +49,3 @@
     }
   </ul>
 }
-
-<p class="mt-8 flex flex-wrap gap-2">
-  <a routerLink="../guide" class="design-chip">{{ 'feature.f53' | translate }}</a>
-  <a routerLink="../how" class="design-chip">{{ 'how.title' | translate }}</a>
-  <a routerLink="../privacy" class="design-chip">{{ 'nav.privacy' | translate }}</a>
-</p>

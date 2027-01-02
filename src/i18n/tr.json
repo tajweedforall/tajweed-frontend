@@ -470,7 +470,12 @@
     "developer": "Geliştirici",
     "apiVersion": "API sürümü",
     "sources": "İçerik kaynakları",
-    "unreachable": "Sunucuya şu anda ulaşılamıyor."
+    "unreachable": "Sunucuya şu anda ulaşılamıyor.",
+    "what": "Kur'an-ı Kerim ve ilimleri için bir uygulama: mushaf ve tilaveti, tefsir, hadisler, zikirler, Peygamber ﷺ'in siyeri ve Arapça sözlükler. Her metin, adı verilen bir kaynaktan olduğu gibi alınmıştır.",
+    "promise": "Herkese ücretsiz: reklam yok, hesap yok, takip yok. Ayarlarınız ve konumunuz cihazınızda kalır.",
+    "app": "Uygulama",
+    "code": "Açık kaynak kodu",
+    "hadiths": "Hadisler, tekrarlarla birlikte"
   },
   "notFound": {
     "title": "Böyle bir sayfa yok."

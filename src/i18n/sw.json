@@ -470,7 +470,12 @@
     "developer": "Msanidi",
     "apiVersion": "Toleo la API",
     "sources": "Vyanzo vya maudhui",
-    "unreachable": "Seva haipatikani kwa sasa."
+    "unreachable": "Seva haipatikani kwa sasa.",
+    "what": "Programu ya Qur'ani Tukufu na elimu zake: msahafu na kisomo chake, tafsiri, hadithi, adhkari, sira ya Mtume ﷺ na kamusi za lugha ya Kiarabu. Kila andiko linatoka katika chanzo kilichotajwa, kama lilivyo.",
+    "promise": "Bure kwa wote: hakuna matangazo, hakuna akaunti, hakuna ufuatiliaji. Mipangilio yako na mahali ulipo hubaki kwenye kifaa chako.",
+    "app": "Programu",
+    "code": "Msimbo huria",
+    "hadiths": "Hadithi, pamoja na zilizorudiwa"
   },
   "notFound": {
     "title": "Ukurasa huu haupo."

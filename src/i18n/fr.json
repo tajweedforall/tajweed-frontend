@@ -470,7 +470,12 @@
     "developer": "Développeur",
     "apiVersion": "Version de l'API",
     "sources": "Sources du contenu",
-    "unreachable": "Le serveur est injoignable pour le moment."
+    "unreachable": "Le serveur est injoignable pour le moment.",
+    "what": "Une application pour le Noble Coran et ses sciences : le mushaf et sa récitation, le tafsir, les hadiths, les adhkar, la biographie du Prophète ﷺ et les dictionnaires de la langue arabe. Chaque texte vient d'une source citée, tel quel.",
+    "promise": "Gratuit pour tous : pas de publicité, pas de comptes, pas de pistage. Vos réglages et votre position restent sur votre appareil.",
+    "app": "L'application",
+    "code": "Code ouvert",
+    "hadiths": "Hadiths, répétitions comprises"
   },
   "notFound": {
     "title": "Cette page n'existe pas."

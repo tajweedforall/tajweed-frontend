@@ -470,7 +470,12 @@
     "developer": "Pembangun",
     "apiVersion": "Versi API",
     "sources": "Sumber kandungan",
-    "unreachable": "Pelayan tidak dapat dihubungi sekarang."
+    "unreachable": "Pelayan tidak dapat dihubungi sekarang.",
+    "what": "Aplikasi untuk al-Quran yang mulia dan ilmu-ilmunya: mushaf dan bacaannya, tafsir, hadis, zikir, sirah Nabi ﷺ dan kamus bahasa Arab. Setiap teks datang daripada sumber yang dinyatakan, seperti asalnya.",
+    "promise": "Percuma untuk semua: tiada iklan, tiada akaun, tiada penjejakan. Tetapan dan lokasi anda kekal pada peranti anda.",
+    "app": "Aplikasi",
+    "code": "Kod terbuka",
+    "hadiths": "Hadis, termasuk yang berulang"
   },
   "notFound": {
     "title": "Halaman ini tiada."

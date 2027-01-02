@@ -470,7 +470,12 @@
     "developer": "Programador",
     "apiVersion": "Versão da API",
     "sources": "Fontes do conteúdo",
-    "unreachable": "Não é possível ligar ao servidor neste momento."
+    "unreachable": "Não é possível ligar ao servidor neste momento.",
+    "what": "Uma aplicação para o Nobre Alcorão e as suas ciências: o mushaf e a sua recitação, o tafsir, os hadiths, os adhkar, a biografia do Profeta ﷺ e os dicionários da língua árabe. Cada texto vem de uma fonte indicada, tal como é.",
+    "promise": "Gratuita para todos: sem anúncios, sem contas e sem rastreamento. As suas definições e a sua localização ficam no seu dispositivo.",
+    "app": "A aplicação",
+    "code": "Código aberto",
+    "hadiths": "Hadiths, com repetições"
   },
   "notFound": {
     "title": "Esta página não existe."

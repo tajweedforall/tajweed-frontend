@@ -470,7 +470,12 @@
     "developer": "Mai haɓakawa",
     "apiVersion": "Sigar API",
     "sources": "Tushen abubuwan da ke ciki",
-    "unreachable": "Ba a iya isa ga sabar a yanzu."
+    "unreachable": "Ba a iya isa ga sabar a yanzu.",
+    "what": "Manhaja ta Alƙur'ani Mai girma da ilimominsa: mus'hafi da karatunsa, tafsiri, hadisai, azkar, tarihin Annabi ﷺ da ƙamusoshin harshen Larabci. Kowane rubutu ya fito ne daga tushen da aka ambata, kamar yadda yake.",
+    "promise": "Kyauta ga kowa: babu talla, babu asusu, babu bin sawu. Saitunanka da wurin da kake suna zama a na'urarka.",
+    "app": "Manhajar",
+    "code": "Buɗaɗɗen lambar tushe",
+    "hadiths": "Hadisai, tare da maimaitattu"
   },
   "notFound": {
     "title": "Wannan shafi ba ya nan."

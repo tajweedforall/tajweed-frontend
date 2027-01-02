@@ -470,7 +470,12 @@
     "developer": "Entwickler",
     "apiVersion": "API-Version",
     "sources": "Quellen der Inhalte",
-    "unreachable": "Der Server ist gerade nicht erreichbar."
+    "unreachable": "Der Server ist gerade nicht erreichbar.",
+    "what": "Eine App für den edlen Koran und seine Wissenschaften: der Mushaf und seine Rezitation, Tafsir, Hadithe, Adhkar, die Biografie des Propheten ﷺ und Wörterbücher der arabischen Sprache. Jeder Text stammt aus einer genannten Quelle und steht hier unverändert.",
+    "promise": "Kostenlos für alle: keine Werbung, keine Konten, kein Tracking. Ihre Einstellungen und Ihr Standort bleiben auf Ihrem Gerät.",
+    "app": "Die App",
+    "code": "Offener Quellcode",
+    "hadiths": "Hadithe, mit Wiederholungen"
   },
   "notFound": {
     "title": "Diese Seite gibt es nicht."

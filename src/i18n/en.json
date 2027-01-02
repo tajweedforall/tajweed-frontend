@@ -470,7 +470,12 @@
     "developer": "Developer",
     "apiVersion": "API version",
     "sources": "Content sources",
-    "unreachable": "The server cannot be reached right now."
+    "unreachable": "The server cannot be reached right now.",
+    "what": "An application for the Noble Quran and its sciences: the mushaf and its recitation, tafsir, hadith, adhkar, the Seerah and the dictionaries of Arabic. Every text comes from a named source, as it is.",
+    "promise": "Free for everyone: no advertisements, no accounts, no tracking. Your settings and your location stay on your device.",
+    "app": "The application",
+    "code": "Open code",
+    "hadiths": "Hadiths, with repeats"
   },
   "notFound": {
     "title": "This page does not exist."
