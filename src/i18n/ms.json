@@ -204,6 +204,7 @@
     "lastThird": "Sepertiga malam terakhir",
     "lastThirdStarts": "Sepertiga terakhir bermula pada",
     "lastThirdFrom": "Dari maghrib ({{a}}) hingga subuh ({{b}})",
+    "changePlace": "Tukar tempat",
     "useLocation": "Guna lokasi saya",
     "noLocation": "Lokasi tidak tersedia. Benarkan dalam pelayar, atau isi sendiri.",
     "latitude": "Latitud",

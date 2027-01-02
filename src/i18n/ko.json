@@ -204,6 +204,7 @@
     "lastThird": "밤의 마지막 3분의 1",
     "lastThirdStarts": "마지막 3분의 1 시작",
     "lastThirdFrom": "마그립({{a}})부터 파즈르({{b}})까지",
+    "changePlace": "위치 변경",
     "useLocation": "내 위치 사용",
     "noLocation": "위치를 사용할 수 없습니다. 브라우저에서 허용하거나 직접 입력하세요.",
     "latitude": "위도",

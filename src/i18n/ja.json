@@ -204,6 +204,7 @@
     "lastThird": "夜の最後の三分の一",
     "lastThirdStarts": "最後の三分の一の始まり",
     "lastThirdFrom": "マグリブ({{a}})からファジュル({{b}})まで",
+    "changePlace": "場所を変更",
     "useLocation": "現在地を使う",
     "noLocation": "位置情報を利用できません。ブラウザーで許可するか、直接入力してください。",
     "latitude": "緯度",

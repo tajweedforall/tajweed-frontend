@@ -2,8 +2,6 @@
 <p class="design-sub">{{ 'prayer.calcNote' | translate }}</p>
 
 @if (schedule.now()) {
-  <tj-place-form />
-
   @if (schedule.today()) {
     <div class="mt-6 grid items-start gap-x-8 md:grid-cols-2">
       @if (schedule.next(); as n) {
@@ -30,6 +28,15 @@
         </section>
       }
     </div>
+  }
+
+  @if (prayer.place()) {
+    <p class="mt-6">
+      <tj-button [expanded]="placeOpen()" (pressed)="placeOpen.set(!placeOpen())"><tj-icon name="pin" /> {{ 'prayer.changePlace' | translate }}</tj-button>
+    </p>
+  }
+  @if (placeOpen() || !prayer.place()) {
+    <tj-place-form class="mt-4" />
   }
 
   <section class="mt-6 grid gap-5 sm:grid-cols-2 sm:gap-8">

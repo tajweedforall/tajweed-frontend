@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ButtonComponent } from '@shared/component/general/button/button';
+import { IconComponent } from '@shared/component/general/icon/icon';
 import { SelectComponent, SelectOption } from '@shared/component/general/select/select';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PlaceFormComponent } from '@shared/component/business/place-form/place-form';
@@ -15,13 +17,19 @@ import { PrayerSchedule } from '@shared/service/prayer/prayer-schedule.service';
 @Component({
   host: { class: 'design-page' },
   selector: 'tj-prayer',
-  imports: [TranslatePipe, PlaceFormComponent, SelectComponent],
+  imports: [TranslatePipe, ButtonComponent, IconComponent, PlaceFormComponent, SelectComponent],
   templateUrl: './prayer.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PrayerComponent {
   /** The place and settings. */
   protected readonly prayer = inject(PrayerSettings);
+
+  /**
+   * Whether the form of the place is open: from the start for who has given none — and it stays for that visit, so that the
+   * keyboard keeps its button when the times appear above it — and otherwise behind one line under the times.
+   */
+  protected readonly placeOpen = signal(!this.prayer.place());
 
   /** The same local timetable as the home. */
   protected readonly schedule = inject(PrayerSchedule);

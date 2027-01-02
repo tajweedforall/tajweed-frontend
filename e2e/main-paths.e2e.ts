@@ -955,6 +955,15 @@ test('the seven tracker days fit a phone and keep the same choices at desktop wi
   await expect(first).toHaveAttribute('aria-pressed', 'false');
 });
 
+test('with a place kept the prayer times come first, and the place changes from a line under them', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('tajweed.place', JSON.stringify({ lat: 30.04, lng: 31.24 })));
+  await page.goto('/ar/prayer');
+  await expect(page.getByText('الصلاة القادمة')).toBeVisible();
+  await expect(page.locator('tj-place-form')).toHaveCount(0);
+  await page.getByRole('button', { name: 'غيّر المكان' }).click();
+  await expect(page.locator('tj-place-form')).toBeVisible();
+});
+
 test('prayer times are calculated for the visitor\'s place', async ({ page }) => {
   await page.goto('/ar/prayer');
   await page.getByRole('button', { name: 'استخدم موقعي' }).click();

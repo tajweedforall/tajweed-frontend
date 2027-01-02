@@ -204,6 +204,7 @@
     "lastThird": "El último tercio de la noche",
     "lastThirdStarts": "El último tercio empieza a las",
     "lastThirdFrom": "Desde el magrib ({{a}}) hasta el fayr ({{b}})",
+    "changePlace": "Cambiar el lugar",
     "useLocation": "Usar mi ubicación",
     "noLocation": "La ubicación no está disponible. Permítela en el navegador o escríbela a mano.",
     "latitude": "Latitud",

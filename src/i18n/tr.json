@@ -204,6 +204,7 @@
     "lastThird": "Gecenin son üçte biri",
     "lastThirdStarts": "Son üçte birin başlangıcı",
     "lastThirdFrom": "Akşam ({{a}}) ile sabah ({{b}}) arası",
+    "changePlace": "Yeri değiştir",
     "useLocation": "Konumumu kullan",
     "noLocation": "Konum kullanılamıyor. Tarayıcıda izin verin veya kendiniz girin.",
     "latitude": "Enlem",
