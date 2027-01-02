@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
  * the UI library directly, so it can be replaced without touching them; 2026-12-11: «خلي كله في ال wrappers»). One
  * `<button>` with one content slot: the look is bound, never chosen by two templates (only one of them would receive
  * the projected content). A button that switches something on and off passes {@link selected}: it is then announced as
- * pressed and drawn tonal while on.
+ * pressed and drawn in the primary colour while on, as everything chosen is.
  */
 @Component({
   selector: 'tj-button',
@@ -57,6 +57,6 @@ export class ButtonComponent {
   /** Emitted when it is pressed. */
   readonly pressed = output<void>();
 
-  /** Material's appearance: tonal while a switching button is on. */
-  protected readonly look = computed(() => (this.selected() ? 'tonal' : this.variant()));
+  /** Material's appearance: filled while a switching button is on. */
+  protected readonly look = computed(() => (this.selected() ? 'filled' : this.variant()));
 }

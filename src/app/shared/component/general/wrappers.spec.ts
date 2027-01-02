@@ -81,7 +81,7 @@ describe('the wrappers of shared/component/general', () => {
     button.click();
     await fixture.whenStable();
     expect(button.getAttribute('aria-pressed')).toBe('true');
-    expect(button.classList).toContain('bg-dotsoft');
+    expect(button.classList).toContain('bg-primary');
   });
 
   it('tj-toggle-group shows every choice and hands the chosen value on', async () => {

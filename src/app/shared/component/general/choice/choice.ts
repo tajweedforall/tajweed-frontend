@@ -23,6 +23,7 @@ import { MatRipple } from '@angular/material/core';
       [attr.aria-label]="label()"
       [style.border-color]="tint()"
       [style.background-color]="tint() && selected() ? tint() + '26' : null"
+      [style.box-shadow]="tint() && selected() ? 'inset 0 0 0 1px ' + tint() : null"
       (click)="pressed.emit()"
     >
       <ng-content />
@@ -41,10 +42,7 @@ export class ChoiceComponent {
   /** Whether it is the chosen one (`aria-pressed`); none for a plain action. */
   readonly selected = input<boolean | null>(null);
 
-  /** How a chosen one is drawn: the soft dot colour, or the primary colour. */
-  readonly accent = input<'dot' | 'primary'>('dot');
-
-  /** A colour of its own (an ayah marker's): the border, and a light tint while chosen. */
+  /** A colour of its own (an ayah marker's): the border, and a light tint with a thicker edge while chosen. */
   readonly tint = input<string | null>(null);
 
   /** For a row that opens a part below it: whether it is open (`aria-expanded`). */
@@ -66,11 +64,9 @@ export class ChoiceComponent {
   protected readonly classes = computed(() => {
     const frame = !this.framed()
       ? ''
-      : this.selected() && this.accent() === 'primary'
+      : this.selected() && !this.tint()
         ? 'border border-primary bg-primary text-onprimary'
-        : this.selected()
-          ? 'border border-dot bg-dotsoft'
-          : 'border border-edge bg-surface';
+        : 'border border-edge bg-surface';
     return `relative overflow-hidden disabled:opacity-40 ${frame} ${this.look()}`;
   });
 }

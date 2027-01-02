@@ -107,6 +107,7 @@ dialog[open] > header tj-icon-button > button { width: 44px; height: 44px; paddi
   border-radius: 1.2rem;
   color: var(--t-primary);
   font-variant-numeric: tabular-nums;
+  &[aria-current='true'] { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-onprimary); }
 }
 .design-name { font-size: 1.25rem; line-height: 1.45; }
 .found { border-radius: 4px; background: var(--t-dotsoft); color: inherit; }

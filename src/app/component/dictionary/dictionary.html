@@ -100,7 +100,6 @@
                 [routerLink]="['/', lang(), 'dictionary']"
                 [queryParams]="{ letter: l }"
                 class="design-number size-11! min-w-11! rounded-full! font-heading text-xl"
-                [class.bg-dotsoft]="l === shownLetter()"
                 [attr.aria-current]="l === shownLetter() ? 'true' : null"
                 >{{ l }}</a
               >

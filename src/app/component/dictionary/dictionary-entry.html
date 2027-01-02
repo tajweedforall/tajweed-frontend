@@ -16,7 +16,6 @@
               [routerLink]="['/', lang(), 'dictionary', t.dictionary, t.number]"
               [queryParams]="{ q: q() || null }"
               class="design-chip"
-              [class.bg-dotsoft]="t.dictionary === book()"
               [attr.aria-current]="t.dictionary === book() ? 'page' : null"
               lang="ar"
               >{{ t.title }}</a
@@ -62,7 +61,6 @@
             <a
               [routerLink]="['/', lang(), 'dictionary', s.dictionary, s.number]"
               class="design-chip"
-              [class.bg-dotsoft]="s.number === e.number"
               [attr.aria-current]="s.number === e.number ? 'page' : null"
               >{{ s.head }}</a
             >
