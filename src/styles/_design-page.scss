@@ -6,6 +6,10 @@
   overflow-wrap: anywhere;
 }
 
+// A page that is read, not looked through: the lines are as long as those of a book, so that the eye finds the next one. A phone is
+// narrower than this; letters made larger widen it with them.
+.design-page.reading-page { max-width: 47.5rem; }
+
 // The same sheet also opens over a printed page. Scope these controls to the sheet there.
 :is(.design-page, tj-ayah-actions, tj-mushaf) {
   :is(a, button):focus-visible { outline: 2px solid var(--t-dot); outline-offset: 2px; }

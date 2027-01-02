@@ -20,7 +20,7 @@ import { reportLink } from '@shared/utils/quran-text';
  * its text tools (size, copy, share, print; the tashkeel switch waits for the Quran in it to be marked).
  */
 @Component({
-  host: { class: 'design-page' },
+  host: { class: 'design-page', '[class.reading-page]': 'texts().length < 2' },
   selector: 'tj-hadith-detail',
   imports: [LoadErrorComponent, TranslatePipe, RouterLink, TextToolbarComponent, TashkeelPipe],
   templateUrl: './hadith-detail.html',

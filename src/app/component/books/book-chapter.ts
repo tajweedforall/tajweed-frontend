@@ -40,7 +40,7 @@ const HEADER = 120;
  * The page remembers on the device where the visitor stopped (F14) and opens there when the address asks for it.
  */
 @Component({
-  host: { class: 'design-page', '(window:scroll)': 'onScroll()' },
+  host: { class: 'design-page reading-page', '(window:scroll)': 'onScroll()' },
   selector: 'tj-book-chapter',
   imports: [
     LoadErrorComponent, TranslatePipe,

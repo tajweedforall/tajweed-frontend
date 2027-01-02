@@ -25,7 +25,7 @@ const FIRST_TABS = 8;
  * searched by tinted, its volume and page, the ayahs that have a word of its root, and the entries before and after it.
  */
 @Component({
-  host: { class: 'design-page mx-auto max-w-5xl' },
+  host: { class: 'design-page reading-page' },
   selector: 'tj-dictionary-entry',
   imports: [LoadErrorComponent, TranslatePipe, RouterLink, ButtonComponent, TextToolbarComponent, LocalDigitsPipe],
   templateUrl: './dictionary-entry.html',

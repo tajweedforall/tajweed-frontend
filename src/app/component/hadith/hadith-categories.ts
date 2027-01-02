@@ -19,7 +19,7 @@ import { HadithSearchBoxComponent } from './hadith-search-box';
  * its key).
  */
 @Component({
-  host: { class: 'design-page' },
+  host: { class: 'design-page', '[class.reading-page]': "lang() === 'ar' && !!query()" },
   selector: 'tj-hadith-categories',
   imports: [LoadErrorComponent, TranslatePipe, RouterLink, ButtonComponent, HadithBooksComponent, HadithResultsComponent, HadithSearchBoxComponent],
   templateUrl: './hadith-categories.html',

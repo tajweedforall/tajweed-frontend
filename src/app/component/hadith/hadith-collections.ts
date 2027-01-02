@@ -23,7 +23,7 @@ import { chosenTitle } from './hadith-titles';
  * its own search (`?q=`). Every screen names whose text it is.
  */
 @Component({
-  host: { class: 'design-page' },
+  host: { class: 'design-page', '[class.reading-page]': "lang() === 'ar' && (!!book() || !!query())" },
   selector: 'tj-hadith-collections',
   imports: [LoadErrorComponent, TranslatePipe, RouterLink, ButtonComponent, HadithBooksComponent, HadithCardComponent, HadithResultsComponent, HadithSearchBoxComponent, HadithSourceComponent],
   templateUrl: './hadith-collections.html',
