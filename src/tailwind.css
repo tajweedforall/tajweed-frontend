@@ -10,6 +10,7 @@
   --color-surface: var(--t-surface);
   --color-surface2: var(--t-surface2);
   --color-border: var(--t-border);
+  --color-edge: var(--edge);
   --color-rule: var(--t-rule);
   --color-text: var(--t-text);
   --color-muted: var(--t-muted);

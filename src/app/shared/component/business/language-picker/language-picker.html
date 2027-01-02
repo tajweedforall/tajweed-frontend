@@ -33,7 +33,7 @@
 
 <ng-template #row let-lang>
   <tj-choice
-    look="flex w-full items-center gap-2.5 border-b border-border px-1 py-2.5 text-start"
+    look="flex w-full items-center gap-2.5 border-b border-border px-2 py-2.5 text-start aria-pressed:rounded-[10px] aria-pressed:shadow-[inset_0_0_0_2px_var(--t-primary)]"
     [framed]="false"
     [selected]="lang.code === current()"
     (pressed)="chosen.emit(lang.code)"

@@ -904,6 +904,15 @@ test('an ayah is heard alone, to another ayah, to the end of its surah or on to 
   await expect(page.locator('tj-player-bar')).toBeVisible();
 });
 
+test('every choice of a group has its four edges, from the right and from the left', async ({ page }) => {
+  for (const lang of ['ar', 'en']) {
+    await page.goto(`/${lang}/recitation`);
+    await expect(page.locator('.mat-button-toggle')).toHaveCount(3);
+    const edges = await page.locator('.mat-button-toggle').evaluateAll((all) => all.map((e) => getComputedStyle(e).borderWidth));
+    expect(edges).toEqual(['1px', '1px', '1px']);
+  }
+});
+
 test('playback keeps trying through a broken source and says it is reconnecting (F11)', async ({ page }) => {
   let broken = true;
   await page.route(/cdn\.mp3quran\.net|everyayah\.com/, (route) => (broken ? route.abort('failed') : route.continue()));

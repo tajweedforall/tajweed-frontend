@@ -15,13 +15,17 @@
     overflow: visible;
     .mat-button-toggle-group { flex-wrap: wrap; gap: 8px; border: 0; overflow: visible; }
     .mat-button-toggle {
-      border: 1px solid var(--t-border);
+      border: 1px solid var(--edge);
       border-radius: 24px;
       background: transparent;
       color: var(--t-text);
       max-width: 100%;
     }
-    .mat-button-toggle + .mat-button-toggle { border-inline-start-width: 1px; }
+    // Material takes one edge away from every choice after the first, another one in Arabic than in English: each stands alone here.
+    .mat-button-toggle-group .mat-button-toggle + .mat-button-toggle.mat-button-toggle {
+      border: 1px solid var(--edge);
+      &.mat-button-toggle-checked { border-color: var(--t-primary); }
+    }
     .mat-button-toggle-checked {
       background: var(--t-primary);
       color: var(--t-onprimary);
@@ -89,6 +93,8 @@ dialog[open] > header tj-icon-button > button { width: 44px; height: 44px; paddi
 :is(a, button).design-row {
   cursor: pointer;
   &:hover, &[aria-pressed='true'] { background: var(--t-surface2); }
+  // The chosen row, by its frame: the tint alone is 1.1 : 1. The frame stands outside the text, which keeps its place.
+  &[aria-pressed='true'] { width: calc(100% + 16px); margin-inline: -8px; padding-inline: 12px; border-radius: 10px; box-shadow: inset 0 0 0 2px var(--t-primary); }
 }
 .design-number {
   display: grid;

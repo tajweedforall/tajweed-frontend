@@ -60,7 +60,7 @@ let nextId = 0;
     <button
       #trigger
       type="button"
-      class="flex w-full items-center justify-between gap-2 rounded-lg border border-border bg-surface px-2 py-1 text-start text-ink"
+      class="flex w-full items-center justify-between gap-2 rounded-lg border border-edge bg-surface px-2 py-1 text-start text-ink"
       [attr.aria-label]="label() ? label() + (chosen && ': ' + chosen) : null"
       aria-haspopup="listbox"
       [attr.aria-expanded]="open()"
@@ -88,7 +88,7 @@ let nextId = 0;
           [attr.aria-activedescendant]="active() >= 0 ? optionId(active()) : null"
           [attr.aria-label]="'common.search' | translate"
           [placeholder]="'common.search' | translate"
-          class="w-full rounded-lg border border-border bg-page px-2 py-1 text-sm text-ink"
+          class="w-full rounded-lg border border-edge bg-page px-2 py-1 text-sm text-ink"
           [value]="query()"
           (input)="type($any($event.target).value)"
           (keydown)="key($event)"

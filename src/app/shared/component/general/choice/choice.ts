@@ -70,7 +70,7 @@ export class ChoiceComponent {
         ? 'border border-primary bg-primary text-onprimary'
         : this.selected()
           ? 'border border-dot bg-dotsoft'
-          : 'border border-border bg-surface';
+          : 'border border-edge bg-surface';
     return `relative overflow-hidden disabled:opacity-40 ${frame} ${this.look()}`;
   });
 }

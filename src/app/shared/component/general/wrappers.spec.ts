@@ -77,7 +77,7 @@ describe('the wrappers of shared/component/general', () => {
     const fixture = await page();
     const button: HTMLButtonElement = fixture.nativeElement.querySelector('tj-choice button');
     expect(button.type).toBe('button');
-    expect(button.classList).toContain('border-border');
+    expect(button.classList).toContain('border-edge');
     button.click();
     await fixture.whenStable();
     expect(button.getAttribute('aria-pressed')).toBe('true');
